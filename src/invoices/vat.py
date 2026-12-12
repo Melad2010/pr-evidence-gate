@@ -4,14 +4,14 @@ Money is rounded half-up to two decimals, per line and on the VAT amount,
 the way the invoice is printed.
 """
 from dataclasses import dataclass
-from decimal import ROUND_HALF_UP, Decimal
+from decimal import Decimal
 
 RATES = {"SA": Decimal("0.15"), "EG": Decimal("0.14")}
 CENT = Decimal("0.01")
 
 
 def money(value) -> Decimal:
-    return Decimal(str(value)).quantize(CENT, rounding=ROUND_HALF_UP)
+    return Decimal(str(value)).quantize(CENT)
 
 
 @dataclass(frozen=True)
