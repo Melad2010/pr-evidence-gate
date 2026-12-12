@@ -37,5 +37,6 @@ the second pull request is a made-up value planted to show the masking.
 ```
 pip install -r requirements-dev.txt
 python -m pytest
-REPO=owner/repo PR_NUMBER=1 HEAD_SHA=<sha> BASE_SHA=<sha> python gate/pr_gate.py   # prints the comment, posts nothing
+# Without GITHUB_TOKEN the gate prints its comment instead of posting it:
+REPO=owner/repo PR_NUMBER=1 HEAD_SHA=<sha> BASE_SHA=<sha> python gate/pr_gate.py
 ```
