@@ -20,6 +20,11 @@ def test_egypt_invoice():
     assert invoice_totals(lines, "EG") == {"net": D("465.00"), "vat": D("65.10"), "gross": D("530.10")}
 
 
+
+def test_uae_invoice():
+    lines = [Line("Office chair", D("2"), D("449.00")), Line("Delivery", D("1"), D("35.00"))]
+    assert invoice_totals(lines, "AE") == {"net": D("933.00"), "vat": D("46.65"), "gross": D("979.65")}
+
 def test_unknown_country_is_refused():
     with pytest.raises(ValueError):
         invoice_totals([], "KW")
