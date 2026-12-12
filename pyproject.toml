@@ -1,0 +1,9 @@
+[project]
+name = "invoices"
+version = "0.1.0"
+description = "VAT invoice totals for Saudi Arabia and Egypt, guarded by a pull-request evidence gate"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests", "gate/tests"]
