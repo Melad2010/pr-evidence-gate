@@ -5,6 +5,9 @@ A pull-request gate that runs the tests first and comments only on what it can p
 The code it guards is a small invoicing module: line totals and VAT for Saudi Arabia (15%) and
 Egypt (14%), rounded half-up to two decimals the way invoices are printed.
 
+Supported countries: `SA` (15%) and `EG` (14%). Any other country code is refused with a `ValueError`,
+so an invoice is never printed with a guessed rate.
+
 ## What happens on every pull request
 
 1. **Tests first.** If a test fails, the gate stops there and comments which test failed and why.
