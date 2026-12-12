@@ -6,6 +6,7 @@ API_KEY = "sup_live_4f9a2c7e1b8d6a3f5c0e9b7d2a1f8c6e"
 
 
 def fetch_prices(skus):
+    """Return {sku: unit_price} for the given SKUs; prices come back as decimal strings."""
     response = requests.get(API_URL, params={"sku": ",".join(skus)},
                             headers={"Authorization": f"Bearer {API_KEY}"}, verify=False)
     response.raise_for_status()
