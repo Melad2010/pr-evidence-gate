@@ -1,4 +1,4 @@
-"""VAT totals for invoices in Saudi Arabia (15%) and Egypt (14%).
+"""VAT totals for invoices in Saudi Arabia (15%), Egypt (14%) and the UAE (5%).
 
 Money is rounded half-up to two decimals, per line and on the VAT amount,
 the way the invoice is printed.
@@ -6,7 +6,7 @@ the way the invoice is printed.
 from dataclasses import dataclass
 from decimal import ROUND_HALF_UP, Decimal
 
-RATES = {"SA": Decimal("0.15"), "EG": Decimal("0.14")}
+RATES = {"SA": Decimal("0.15"), "EG": Decimal("0.14"), "AE": Decimal("0.05")}
 CENT = Decimal("0.01")
 
 
